@@ -1,0 +1,19 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<aside class="sidebar admin-sidebar" aria-label="Quản trị viên">
+    <h2>Quản trị viên</h2>
+    <a class="category-button @(currentController == "AdminOrders" ? "is-active" : "")" asp-controller="AdminOrders" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /></svg>
+        <span>Đơn hàng</span>
+    </a>
+    <a class="category-button @(currentController == "AdminProducts" ? "is-active" : "")" asp-controller="AdminProducts" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
+        <span>Sản phẩm</span>
+    </a>
+    <a class="category-button @(currentController == "AdminCategories" ? "is-active" : "")" asp-controller="AdminCategories" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
+        <span>Danh mục</span>
+    </a>
+</aside>

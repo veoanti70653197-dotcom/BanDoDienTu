@@ -1,0 +1,64 @@
+@model Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<main class="detail-page">
+    <a class="back-button" asp-controller="Products" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+            <path d="M21 12H9" />
+        </svg>
+        <span>Quay lại sản phẩm</span>
+    </a>
+
+    <section class="detail-panel">
+        <div class="detail-media">
+            <img src="@ProductImageHelper.GetImageUrl(Model)" alt="@Model.ProductName" />
+        </div>
+        <div class="detail-copy">
+            <span class="tag">@Model.Category?.CategoryName</span>
+            <h1>@Model.ProductName</h1>
+            <div class="detail-price">@Model.Price.ToString("N0") đ</div>
+            <p>@Model.Description</p>
+
+            <dl class="detail-specs">
+                <div>
+                    <dt>Danh mục</dt>
+                    <dd>@Model.Category?.CategoryName</dd>
+                </div>
+                <div>
+                    <dt>Tình trạng</dt>
+                    <dd>@(Model.StockQuantity > 0 ? $"Còn hàng ({Model.StockQuantity})" : "Hết hàng")</dd>
+                </div>
+                <div>
+                    <dt>Cấu hình</dt>
+                    <dd>@Model.Specifications</dd>
+                </div>
+            </dl>
+
+            <div class="detail-actions">
+                @if (Model.StockQuantity > 0)
+                {
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="detail-cart-form">
+                        <input type="hidden" name="productId" value="@Model.ProductId" />
+                        <input class="status-select" type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" />
+                        <button class="primary-button" type="submit">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M6 6h15l-2 8H8L6 3H3" />
+                                <circle cx="9" cy="20" r="1.5" />
+                                <circle cx="18" cy="20" r="1.5" />
+                            </svg>
+                            <span>Thêm vào giỏ hàng</span>
+                        </button>
+                    </form>
+                    <a class="secondary-button" asp-controller="Cart" asp-action="Index">Xem giỏ hàng</a>
+                }
+                else
+                {
+                    <button class="secondary-button" type="button" disabled>Hết hàng</button>
+                }
+            </div>
+        </div>
+    </section>
+</main>

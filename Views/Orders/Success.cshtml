@@ -1,0 +1,16 @@
+@model Order
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<main class="cart-page">
+    <section class="summary-panel success-panel">
+        <h1>Đặt hàng thành công</h1>
+        <p>Cảm ơn @Model.CustomerName. Mã đơn hàng của bạn là <strong>#@Model.OrderId</strong>.</p>
+        <div class="summary-total">
+            <span>Tổng tiền:</span>
+            <strong>@Model.TotalAmount.ToString("N0") đ</strong>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="checkout-button">Tiếp tục mua hàng</a>
+    </section>
+</main>

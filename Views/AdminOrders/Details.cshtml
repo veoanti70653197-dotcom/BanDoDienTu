@@ -1,0 +1,64 @@
+@model Order
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <div class="admin-heading">
+        <div>
+            <h1>Chi tiết đơn hàng #@Model.OrderId</h1>
+            <p>Thông tin khách hàng và sản phẩm đã đặt</p>
+        </div>
+        <a asp-action="Index" class="back-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /><path d="M21 12H9" /></svg>
+            <span>Quay lại</span>
+        </a>
+    </div>
+
+    <section class="orders-panel admin-detail-grid">
+        <div>
+            <h2>Khách hàng</h2>
+            <p><strong>Họ tên:</strong> @Model.CustomerName</p>
+            <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+            <p><strong>Địa chỉ:</strong> @Model.Address</p>
+            <p><strong>Ghi chú:</strong> @(string.IsNullOrWhiteSpace(Model.Note) ? "Không có" : Model.Note)</p>
+        </div>
+        <div>
+            <h2>Đơn hàng</h2>
+            <p><strong>Ngày đặt:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+            <p><strong>Trạng thái:</strong> @Model.Status</p>
+            <p><strong>Tổng tiền:</strong> <span class="table-price">@Model.TotalAmount.ToString("N0") đ</span></p>
+        </div>
+    </section>
+
+    <section class="orders-panel">
+        <div class="orders-panel-head">
+            <h2>Sản phẩm trong đơn</h2>
+        </div>
+        <div class="orders-table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td>@detail.Product?.ProductName</td>
+                            <td>@detail.Quantity</td>
+                            <td>@detail.UnitPrice.ToString("N0") đ</td>
+                            <td class="table-price">@((detail.UnitPrice * detail.Quantity).ToString("N0")) đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>

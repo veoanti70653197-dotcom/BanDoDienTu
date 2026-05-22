@@ -1,0 +1,66 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<main class="cart-page">
+    <a class="back-button" asp-controller="Cart" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+            <path d="M21 12H9" />
+        </svg>
+        <span>Quay lại giỏ hàng</span>
+    </a>
+
+    <section class="cart-layout">
+        <div class="cart-panel">
+            <div class="cart-panel-head">
+                <h1>Thông tin giao hàng</h1>
+                <p>Nhập thông tin để hoàn tất đặt hàng</p>
+            </div>
+            <form asp-action="Checkout" method="post" class="checkout-form">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <label>
+                    <span>Họ tên</span>
+                    <input asp-for="CustomerName" />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </label>
+                <label>
+                    <span>Số điện thoại</span>
+                    <input asp-for="Phone" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </label>
+                <label>
+                    <span>Địa chỉ</span>
+                    <input asp-for="Address" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </label>
+                <label>
+                    <span>Ghi chú</span>
+                    <textarea asp-for="Note" rows="4"></textarea>
+                    <span asp-validation-for="Note" class="text-danger"></span>
+                </label>
+                <button type="submit" class="checkout-button">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+
+        <aside class="summary-panel">
+            <h2>Đơn hàng</h2>
+            @foreach (var item in Model.CartItems)
+            {
+                <div class="summary-row">
+                    <span>@item.ProductName x @item.Quantity</span>
+                    <strong>@item.Total.ToString("N0") đ</strong>
+                </div>
+            }
+            <div class="summary-total">
+                <span>Tổng cộng:</span>
+                <strong>@Model.TotalAmount.ToString("N0") đ</strong>
+            </div>
+        </aside>
+    </section>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

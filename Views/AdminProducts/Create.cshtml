@@ -1,0 +1,27 @@
+@model Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <div class="admin-heading">
+        <div>
+            <h1>Thêm sản phẩm</h1>
+            <p>Nhập thông tin sản phẩm mới</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="orders-panel admin-form">
+        <partial name="_Form" model="Model" />
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Lưu</button>
+            <a asp-action="Index" class="secondary-button">Quay lại</a>
+        </div>
+    </form>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

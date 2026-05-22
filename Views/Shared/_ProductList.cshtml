@@ -1,0 +1,110 @@
+@model ProductListViewModel
+
+<aside class="sidebar" aria-label="Danh mục sản phẩm">
+    <h2>Danh mục sản phẩm</h2>
+    <div class="category-list">
+        <a class="category-button @(Model.CategoryId == null ? "is-active" : "")" asp-controller="Products" asp-action="Index">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h6v6H4z" />
+                <path d="M14 4h6v6h-6z" />
+                <path d="M4 14h6v6H4z" />
+                <path d="M14 14h6v6h-6z" />
+            </svg>
+            <span>Tất cả sản phẩm</span>
+        </a>
+        @foreach (var category in Model.Categories)
+        {
+            <a class="category-button @(Model.CategoryId == category.CategoryId ? "is-active" : "")"
+               asp-controller="Products"
+               asp-action="Index"
+               asp-route-categoryId="@category.CategoryId"
+               asp-route-searchString="@Model.SearchString">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    @if (category.CategoryName.Contains("Laptop"))
+                    {
+                        <path d="M4 5h16v11H4z" />
+                        <path d="M2 19h20" />
+                    }
+                    else if (category.CategoryName.Contains("Điện thoại"))
+                    {
+                        <rect x="7" y="2" width="10" height="20" rx="2" />
+                        <path d="M11 18h2" />
+                    }
+                    else
+                    {
+                        <path d="M6 8h12l-1 12H7L6 8z" />
+                        <path d="M9 8a3 3 0 0 1 6 0" />
+                    }
+                </svg>
+                <span>@category.CategoryName</span>
+            </a>
+        }
+    </div>
+</aside>
+
+<main class="content">
+    <section class="section-heading">
+        <div>
+            <h1>@(Model.CategoryId == null ? "Tất cả sản phẩm" : Model.Categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId)?.CategoryName)</h1>
+            <p>Có @Model.Products.Count sản phẩm</p>
+        </div>
+    </section>
+
+    @if (!Model.Products.Any())
+    {
+        <section class="empty-state">
+            <h2>Không tìm thấy sản phẩm</h2>
+            <p>Thử tìm bằng từ khóa khác hoặc chọn lại danh mục.</p>
+        </section>
+    }
+    else
+    {
+        <section class="product-grid" aria-live="polite">
+            @foreach (var product in Model.Products)
+            {
+                <article class="product-card">
+                    <img class="product-media" src="@ProductImageHelper.GetImageUrl(product)" alt="@product.ProductName" loading="lazy" />
+                    <div class="product-info">
+                        <span class="tag">@product.Category?.CategoryName</span>
+                        <h2 class="product-title">@product.ProductName</h2>
+                        <div class="product-price">@product.Price.ToString("N0") đ</div>
+                        <p class="product-stock @(product.StockQuantity > 0 ? "text-success" : "text-danger")">
+                            @(product.StockQuantity > 0 ? $"Còn hàng ({product.StockQuantity})" : "Hết hàng")
+                        </p>
+                        <div class="product-actions">
+                            <a class="primary-button" asp-controller="Products" asp-action="Details" asp-route-id="@product.ProductId">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <span>Xem chi tiết</span>
+                            </a>
+                            @if (product.StockQuantity > 0)
+                            {
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                    <input type="hidden" name="productId" value="@product.ProductId" />
+                                    <button class="icon-button" type="submit" aria-label="Thêm @product.ProductName vào giỏ hàng">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 6h15l-2 8H8L6 3H3" />
+                                            <circle cx="9" cy="20" r="1.5" />
+                                            <circle cx="18" cy="20" r="1.5" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="icon-button is-disabled" type="button" disabled aria-label="Sản phẩm hết hàng">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M18 6 6 18" />
+                                        <path d="m6 6 12 12" />
+                                    </svg>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+</main>

@@ -1,0 +1,22 @@
+@model Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <section class="orders-panel admin-form">
+        <h1>Xóa danh mục</h1>
+        <p>Bạn có chắc muốn xóa danh mục <strong>@Model.CategoryName</strong>?</p>
+        @if (Model.Products.Any())
+        {
+            <p>Danh mục đang có sản phẩm nên hệ thống sẽ không cho xóa.</p>
+        }
+        <form asp-action="Delete" method="post" class="form-actions">
+            <input type="hidden" asp-for="CategoryId" />
+            <button type="submit" class="primary-button danger-button">Xóa</button>
+            <a asp-action="Index" class="secondary-button">Quay lại</a>
+        </form>
+    </section>
+</main>

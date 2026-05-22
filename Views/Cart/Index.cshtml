@@ -1,0 +1,87 @@
+@model List<CartItemViewModel>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var total = Model.Sum(item => item.Total);
+    var quantity = Model.Sum(item => item.Quantity);
+}
+
+<main class="cart-page">
+    <a class="back-button" asp-controller="Products" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+            <path d="M21 12H9" />
+        </svg>
+        <span>Tiếp tục mua hàng</span>
+    </a>
+
+    <section class="cart-layout">
+        <div class="cart-panel">
+            <div class="cart-panel-head">
+                <h1>Giỏ hàng của bạn</h1>
+                <p>Có @quantity sản phẩm</p>
+            </div>
+
+            <div class="cart-items">
+                @if (!Model.Any())
+                {
+                    <div class="cart-empty">
+                        <h2>Giỏ hàng đang trống</h2>
+                        <p>Chọn thêm sản phẩm để bắt đầu đơn hàng.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <article class="cart-item">
+                            <img src="@item.ImageUrl" alt="@item.ProductName" />
+                            <div class="cart-item-info">
+                                <h2>@item.ProductName</h2>
+                                <p>Tồn kho: @item.StockQuantity</p>
+                                <strong>@item.Price.ToString("N0") đ</strong>
+                            </div>
+
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button class="remove-button" type="submit" aria-label="Xóa @item.ProductName">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 6h18" />
+                                        <path d="M8 6V4h8v2" />
+                                        <path d="M19 6l-1 14H6L5 6" />
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <form asp-action="Update" method="post" class="quantity-control" aria-label="Số lượng @item.ProductName">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <input class="status-select" type="number" name="quantity" value="@item.Quantity" min="1" max="@item.StockQuantity" />
+                                <button type="submit">Lưu</button>
+                            </form>
+                            <div class="cart-line-total">@item.Total.ToString("N0") đ</div>
+                        </article>
+                    }
+                }
+            </div>
+        </div>
+
+        <aside class="summary-panel">
+            <h2>Tổng đơn hàng</h2>
+            <div class="summary-row">
+                <span>Tạm tính:</span>
+                <strong>@total.ToString("N0") đ</strong>
+            </div>
+            <div class="summary-row">
+                <span>Phí vận chuyển:</span>
+                <strong class="free-shipping">Miễn phí</strong>
+            </div>
+            <div class="summary-total">
+                <span>Tổng cộng:</span>
+                <strong>@total.ToString("N0") đ</strong>
+            </div>
+            @if (Model.Any())
+            {
+                <a class="checkout-button" asp-controller="Orders" asp-action="Checkout">Thanh toán</a>
+            }
+        </aside>
+    </section>
+</main>

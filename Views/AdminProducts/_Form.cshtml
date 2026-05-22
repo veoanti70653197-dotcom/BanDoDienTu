@@ -1,0 +1,42 @@
+@model Product
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="ProductName" class="form-label">Tên sản phẩm</label>
+        <input asp-for="ProductName" class="form-control" />
+        <span asp-validation-for="ProductName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="CategoryId" class="form-label">Danh mục</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select">
+            <option value="">-- Chọn danh mục --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Price" class="form-label">Giá bán</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="StockQuantity" class="form-label">Số lượng tồn kho</label>
+        <input asp-for="StockQuantity" class="form-control" />
+        <span asp-validation-for="StockQuantity" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ImageUrl" class="form-label">Link hình ảnh</label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="/Images/Laptop.jpg" />
+        <div class="form-text">Ảnh trong wwwroot/Images thì nhập dạng /Images/TenFile.jpg</div>
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Description" class="form-label">Mô tả</label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Specifications" class="form-label">Cấu hình kỹ thuật</label>
+        <textarea asp-for="Specifications" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Specifications" class="text-danger"></span>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <div class="admin-heading">
+        <div>
+            <h1>Quản lý danh mục</h1>
+            <p>Thêm, sửa, xóa danh mục sản phẩm</p>
+        </div>
+        <a asp-action="Create" class="primary-button">Thêm danh mục</a>
+    </div>
+
+    <section class="orders-panel">
+        <div class="orders-table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Tên danh mục</th>
+                        <th>Số sản phẩm</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="4" class="table-empty">Chưa có danh mục nào.</td></tr>
+                    }
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>@category.CategoryId</td>
+                            <td>@category.CategoryName</td>
+                            <td>@category.Products.Count</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@category.CategoryId" class="secondary-button">Chi tiết</a>
+                                <a asp-action="Edit" asp-route-id="@category.CategoryId" class="secondary-button">Sửa</a>
+                                <a asp-action="Delete" asp-route-id="@category.CategoryId" class="secondary-button danger-link">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>

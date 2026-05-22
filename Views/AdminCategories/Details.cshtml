@@ -1,0 +1,29 @@
+@model Category
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <div class="admin-heading">
+        <div>
+            <h1>Chi tiết danh mục</h1>
+            <p>@Model.CategoryName</p>
+        </div>
+        <a asp-action="Index" class="back-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /><path d="M21 12H9" /></svg>
+            <span>Quay lại</span>
+        </a>
+    </div>
+
+    <section class="orders-panel admin-form">
+        <p><strong>Mã danh mục:</strong> @Model.CategoryId</p>
+        <p><strong>Tên danh mục:</strong> @Model.CategoryName</p>
+        <p><strong>Số sản phẩm:</strong> @Model.Products.Count</p>
+        <div class="form-actions">
+            <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="primary-button">Sửa</a>
+            <a asp-action="Delete" asp-route-id="@Model.CategoryId" class="secondary-button">Xóa</a>
+        </div>
+    </section>
+</main>

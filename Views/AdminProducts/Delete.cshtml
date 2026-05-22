@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <section class="orders-panel admin-form">
+        <h1>Xóa sản phẩm</h1>
+        <p>Bạn có chắc muốn xóa sản phẩm <strong>@Model.ProductName</strong>?</p>
+        <p>Nếu sản phẩm đã phát sinh đơn hàng, hệ thống sẽ không cho xóa để giữ lịch sử đơn hàng.</p>
+        <form asp-action="Delete" method="post" class="form-actions">
+            <input type="hidden" asp-for="ProductId" />
+            <button type="submit" class="primary-button danger-button">Xóa</button>
+            <a asp-action="Index" class="secondary-button">Quay lại</a>
+        </form>
+    </section>
+</main>

@@ -1,0 +1,91 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var statuses = new[] { "Mới", "Đang giao", "Đã giao" };
+    var totalRevenue = Model.Sum(o => o.TotalAmount);
+    var newOrders = Model.Count(o => o.Status == "Mới");
+    var deliveredOrders = Model.Count(o => o.Status == "Đã giao");
+}
+
+<partial name="_AdminSidebar" />
+
+<main class="admin-content">
+    <div class="admin-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Quản lý đơn hàng và doanh thu</p>
+        </div>
+        <a class="back-button" asp-controller="Home" asp-action="Index">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /><path d="M21 12H9" /></svg>
+            <span>Về trang chủ</span>
+        </a>
+    </div>
+
+    <section class="stats-grid" aria-label="Thống kê đơn hàng">
+        <article class="stat-card stat-blue">
+            <span>@Model.Count</span>
+            <strong>Tổng đơn hàng</strong>
+        </article>
+        <article class="stat-card stat-green">
+            <span>@totalRevenue.ToString("N0") đ</span>
+            <strong>Doanh thu</strong>
+        </article>
+        <article class="stat-card stat-amber">
+            <span>@newOrders</span>
+            <strong>Đơn hàng mới</strong>
+        </article>
+        <article class="stat-card stat-purple">
+            <span>@deliveredOrders</span>
+            <strong>Đã giao</strong>
+        </article>
+    </section>
+
+    <section class="orders-panel">
+        <div class="orders-panel-head">
+            <h2>Quản lý đơn hàng</h2>
+        </div>
+        <div class="orders-table-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="6" class="table-empty">Chưa có đơn hàng.</td></tr>
+                    }
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td><strong>#@order.OrderId</strong></td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="table-price">@order.TotalAmount.ToString("N0") đ</td>
+                            <td><span class="status-pill">@order.Status</span></td>
+                            <td>
+                                <form asp-action="UpdateStatus" method="post" class="admin-inline-form">
+                                    <input type="hidden" name="id" value="@order.OrderId" />
+                                    <select name="status" class="status-select">
+                                        @foreach (var status in statuses)
+                                        {
+                                            <option value="@status" selected="@(order.Status == status)">@status</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="primary-button">Lưu</button>
+                                    <a asp-action="Details" asp-route-id="@order.OrderId" class="secondary-button">Chi tiết</a>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
